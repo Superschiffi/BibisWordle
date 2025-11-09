@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bibi's Birthday-Wordle</title>
+  <style>
+    body {
+      font-family: Tahoma, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin: 0;
+      padding: 1em;
+      background: #f0f0f0;
+    }
+    h1 {
+      margin-bottom: 0.5em;
+    }
+    #board {
+      display: grid;
+      grid-template-columns: repeat(5, 50px);
+      grid-gap: 5px;
+      margin-bottom: 1em;
+    }
+    .tile {
+      width: 50px;
+      height: 50px;
+      background: #fff;
+      border: 2px solid #ccc;
+      display: flex;
+     ;
+      justify-content: center;
+      align-items: center;
+      font-size: 1.5em;
+      text-transform: uppercase;
+    }
+    .correct {
+      background: #6aaa64;
+      color: white;
+    }
+    .present {
+      background: #c9b458;
+      color: white;
+    }
+    .absent {
+      background: #787c7e;
+      color: white;
+    }
+    input {
+      font-size: 1.2em;
+      text-transform: uppercase;
+      width: 120px;
+      text-align: center;
+    }
+    button {
+      margin-top: 1em;
+      padding: 0.5em 1em;
+      font-size: 1em;
+    }
+    #message {
+      margin-top: 1em;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <h1>Lass den Wiener raus, hihi!</h1>
+  <div id="board"></div>
+  <input type="text" id="guessInput" maxlength="5" autofocus />
+  <button id="submitBtn" onclick="submitGuess()">Submit</button>
+  <button id="newGameBtn" onclick="startNewGame()" style="display: none;">New Game</button>
+  <div id="message"></div>
+
+  <script>
+    const words = ["BABSI", "KETTE", "HENDL"];
+    let target = words[Math.floor(Math.random() * words.length)];
+    let guesses = [];
+    const board = document.getElementById("board");
+    const message = document.getElementById("message");
+
+    function renderBoard() {
+      board.innerHTML = "";
+      guesses.forEach(guess => {
+        for (let i = 0; i < 5; i++) {
+          const tile = document.createElement("div");
+          tile.classList.add("tile");
+          tile.textContent = guess[i];
+          if (guess[i] === target[i]) {
+            tile.classList.add("correct");
+          } else if (target.includes(guess[i])) {
+            tile.classList.add("present");
+          } else {
+            tile.classList.add("absent");
+          }
+          board.appendChild(tile);
+        }
+      });
+    }
+
+    function submitGuess() {
+      const input = document.getElementById("guessInput");
+      const guess = input.value.toUpperCase();
+      if (guess.length !== 5) {
+        message.textContent = "Heast, 5 Buchstaben!";
+        return;
+      }
+      guesses.push(guess);
+      renderBoard();
+      input.value = "";
+      if (guess === target) {
+        message.textContent = "🎉 Bistdudeppat! Du bist so gscheit...!!!";
+        document.getElementById("submitBtn").style.display = "none";
+        document.getElementById("guessInput").style.display = "none";
+        document.getElementById("newGameBtn").style.display = "inline-block";
+
+      } else if (guesses.length >= 6) {
+        message.textContent = `😢 Jessas, des woa nix! No nie wos von ${target} g'heat? Noamoi...`;
+        document.getElementById("submitBtn").style.display = "none";
+        document.getElementById("guessInput").style.display = "none";
+        document.getElementById("newGameBtn").style.display = "inline-block";
+
+      } else {
+        message.textContent = "";
+      }
+       document.getElementById("guessInput").focus();
+    }
+
+
+function startNewGame() {
+  target = words[Math.floor(Math.random() * words.length)];
+  guesses = [];
+  renderBoard();
+  message.textContent = "";
+  document.getElementById("guessInput").value = "";
+  document.getElementById("submitBtn").style.display = "inline-block";
+  document.getElementById("guessInput").style.display = "inline-block";
+  document.getElementById("newGameBtn").style.display = "none";
+
+}
+
+  </script>
+</body>
+</html>
